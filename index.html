@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sheikh Coedex Tech | Cyber Matrix Empire</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ff00;
+  font-family: monospace;
+  overflow-x: hidden;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+h1 {
+  text-align: center;
+  text-shadow: 0 0 20px #00ff00;
+  margin-top: 20px;
+}
+
+.dashboard {
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.card {
+  border: 1px solid #00ff00;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 0 15px #00ff00;
+  background: rgba(0,0,0,0.85);
+}
+
+a {
+  color: #00ff00;
+  text-decoration: none;
+}
+
+button {
+  background: black;
+  color: #00ff00;
+  border: 1px solid #00ff00;
+  padding: 8px 15px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+button:hover {
+  background: #003300;
+}
+
+.glow {
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #00ff00; }
+  to { text-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00; }
+}
+
+#chatbox {
+  height: 200px;
+  overflow-y: auto;
+  border: 1px solid #00ff00;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<h1 class="glow">☠ Sheikh Coedex Tech Cyber Empire ☠</h1>
+
+<div class="dashboard">
+
+<!-- CYBER STATUS -->
+<div class="card">
+<h2 class="glow">🛡 Cybersecurity Status</h2>
+<p>Firewall: ACTIVE</p>
+<p>Server Status: SECURE</p>
+<p>Threat Detection: ENABLED</p>
+<p>🔒 Encrypted Communication Channel Active</p>
+</div>
+
+<!-- GITHUB -->
+<div class="card">
+<h2 class="glow">🧠 GitHub Repositories</h2>
+<div id="repos">Loading repositories...</div>
+</div>
+
+<!-- AI CHATBOT -->
+<div class="card">
+<h2 class="glow">🤖 AI Cyber Assistant</h2>
+<div id="chatbox"></div>
+<input type="text" id="userInput" placeholder="Enter command...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<!-- CONTACT -->
+<div class="card">
+<h2 class="glow">📡 Secure Communication Node</h2>
+
+<p><strong>Primary WhatsApp:</strong></p>
+<a href="https://wa.me/233530264438" target="_blank">Chat +233 530 264 438</a>
+<button onclick="copyText('233530264438')">Copy</button>
+
+<br><br>
+
+<p><strong>Secondary WhatsApp:</strong></p>
+<a href="https://wa.me/233209042294" target="_blank">Chat +233 209 042 294</a>
+<button onclick="copyText('233209042294')">Copy</button>
+
+<br><br>
+
+<p><strong>WhatsApp Channel:</strong></p>
+<a href="https://whatsapp.com/channel/0029VbArWiv0rGiMrdtOv91u" target="_blank">Join Channel</a>
+
+<br><br>
+
+<p><strong>GitHub:</strong></p>
+<a href="https://github.com/coedextech" target="_blank">github.com/coedextech</a>
+
+</div>
+
+<!-- QR CODES -->
+<div class="card">
+<h2 class="glow">📲 Scan to Connect</h2>
+
+<p>Primary WhatsApp QR</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://wa.me/233530264438">
+
+<p>Secondary WhatsApp QR</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://wa.me/233209042294">
+
+<p>Channel QR</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://whatsapp.com/channel/0029VbArWiv0rGiMrdtOv91u">
+
+</div>
+
+<!-- VISITOR COUNTER -->
+<div class="card">
+<h2 class="glow">🌍 Visitor Counter</h2>
+<img src="https://hitwebcounter.com/counter/counter.php?page=12345678&style=0006&nbdigits=5&type=page&initCount=0">
+</div>
+
+<!-- HIRE ME -->
+<div class="card">
+<h2 class="glow">💼 Hire Sheikh Coedex Tech</h2>
+<ul>
+<li>✔ Cybersecurity & Ethical Hacking</li>
+<li>✔ Website & App Development</li>
+<li>✔ Bot Development</li>
+<li>✔ WhatsApp Support Services</li>
+<li>✔ Graphic & Flyer Design</li>
+<li>✔ Tech Courses & Mentorship</li>
+<li>✔ WhatsApp Unhacking and Hacking</li>
+<li>✔ WhatsApp Banning and Unbanning</li>  
+  </ul>
+<a href="https://wa.me/233530264438" target="_blank">
+<button>🚀 Hire Me Now</button>
+</a>
+</div>
+
+<!-- PAYMENT -->
+<div class="card">
+<h2 class="glow">💳 Secure Payment Gateway</h2>
+
+<p>Mobile Money (Ghana)</p>
+<h3>+233 530 264 438</h3>
+<button onclick="copyText('233530264438')">Copy MoMo Number</button>
+
+<p>After payment, send screenshot for confirmation.</p>
+
+<a href="https://wa.me/233530264438" target="_blank">
+<button>📩 Send Payment Proof</button>
+</a>
+</div>
+
+</div>
+
+<script>
+
+// MATRIX RAIN
+var canvas = document.getElementById("matrix");
+var ctx = canvas.getContext("2d");
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+var letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+var fontSize = 14;
+var columns = canvas.width / fontSize;
+var drops = [];
+
+for (var x = 0; x < columns; x++) drops[x] = 1;
+
+function draw() {
+  ctx.fillStyle = "rgba(0,0,0,0.05)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#0F0";
+  ctx.font = fontSize + "px monospace";
+
+  for (var i = 0; i < drops.length; i++) {
+    var text = letters[Math.floor(Math.random() * letters.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+      drops[i] = 0;
+    drops[i]++;
+  }
+}
+setInterval(draw, 33);
+
+// GITHUB FETCH
+async function loadRepos() {
+  const response = await fetch("https://api.github.com/users/coedextech/repos");
+  const data = await response.json();
+  let output = "";
+  data.forEach(repo => {
+    output += `
+      <div style="border:1px solid #00ff00; margin:10px; padding:10px;">
+        <h3>${repo.name}</h3>
+        <p>${repo.description || "No description"}</p>
+        <a href="${repo.html_url}" target="_blank">View Repo</a>
+      </div>
+    `;
+  });
+  document.getElementById("repos").innerHTML = output;
+}
+loadRepos();
+
+// COPY FUNCTION
+function copyText(text) {
+  navigator.clipboard.writeText(text);
+  alert("Copied: " + text);
+}
+
+// SIMPLE AI
+function sendMessage() {
+  let input = document.getElementById("userInput").value;
+  let chatbox = document.getElementById("chatbox");
+
+  chatbox.innerHTML += "<p>> " + input + "</p>";
+
+  let response = "System analyzing...";
+
+  if (input.toLowerCase().includes("hack")) {
+    response = "Ethical hacking only. Stay legal.";
+  } else if (input.toLowerCase().includes("cyber")) {
+    response = "Cybersecurity protects systems from threats.";
+  } else {
+    response = "Command received.";
+  }
+
+  chatbox.innerHTML += "<p>" + response + "</p>";
+  document.getElementById("userInput").value = "";
+}
+
+</script>
+
+</body>
+</html>
